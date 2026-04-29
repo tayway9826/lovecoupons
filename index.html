@@ -1,0 +1,2193 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>LoveCoupons · 马里奥版</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --mario-red: #E52521;
+      --mario-red-dark: #B71C1C;
+      --mario-blue: #049CD8;
+      --mario-blue-dark: #036E99;
+      --mario-green: #4CAF50;
+      --mario-green-dark: #2E7D32;
+      --mario-yellow: #FFD700;
+      --mario-orange: #FF9800;
+      --mario-brown: #8B4513;
+      --mario-sky: #87CEEB;
+      --mario-sky-dark: #5CACEE;
+      --brick-bg: #D2691E;
+      --brick-dark: #8B4513;
+      --text: #333;
+      --text-light: #555;
+      --white: #fff;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Noto Sans SC', -apple-system, sans-serif;
+      background: linear-gradient(180deg, var(--mario-sky) 0%, var(--mario-sky-dark) 100%);
+      min-height: 100vh;
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* 砖块纹理背景 */
+    .brick-bg {
+      background-image: 
+        linear-gradient(to right, var(--brick-dark) 2px, transparent 2px),
+        linear-gradient(to bottom, var(--brick-dark) 2px, transparent 2px),
+        linear-gradient(to right, rgba(0,0,0,0.1) 2px, transparent 2px),
+        linear-gradient(to bottom, rgba(0,0,0,0.1) 2px, transparent 2px);
+      background-size: 50px 25px, 50px 25px, 50px 25px, 50px 25px;
+      background-color: var(--brick-bg);
+    }
+
+    .app-container {
+      max-width: 480px;
+      margin: 0 auto;
+      min-height: 100vh;
+      position: relative;
+      padding-bottom: 90px;
+    }
+
+    /* 登录页 */
+    .login-page {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: linear-gradient(180deg, var(--mario-sky) 0%, var(--mario-sky-dark) 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* 云朵装饰 */
+    .cloud {
+      position: absolute;
+      background: white;
+      border-radius: 50px;
+      opacity: 0.9;
+      animation: floatCloud 20s linear infinite;
+    }
+
+    .cloud::before, .cloud::after {
+      content: '';
+      position: absolute;
+      background: white;
+      border-radius: 50%;
+    }
+
+    .cloud-1 {
+      width: 100px;
+      height: 40px;
+      top: 15%;
+      left: -100px;
+      animation-delay: 0s;
+    }
+
+    .cloud-1::before {
+      width: 50px;
+      height: 50px;
+      top: -25px;
+      left: 15px;
+    }
+
+    .cloud-1::after {
+      width: 35px;
+      height: 35px;
+      top: -15px;
+      left: 50px;
+    }
+
+    .cloud-2 {
+      width: 80px;
+      height: 30px;
+      top: 30%;
+      left: -80px;
+      animation-delay: 7s;
+    }
+
+    .cloud-2::before {
+      width: 40px;
+      height: 40px;
+      top: -20px;
+      left: 10px;
+    }
+
+    .cloud-2::after {
+      width: 30px;
+      height: 30px;
+      top: -10px;
+      left: 40px;
+    }
+
+    @keyframes floatCloud {
+      from { transform: translateX(0); }
+      to { transform: translateX(calc(480px + 200px)); }
+    }
+
+    /* 金币旋转动画 */
+    .coin-decoration {
+      position: absolute;
+      font-size: 30px;
+      animation: spin 2s linear infinite;
+    }
+
+    .coin-1 { top: 20%; left: 10%; animation-delay: 0s; }
+    .coin-2 { top: 25%; right: 10%; animation-delay: 0.5s; }
+    .coin-3 { bottom: 30%; left: 15%; animation-delay: 1s; }
+
+    @keyframes spin {
+      0% { transform: rotateY(0deg); }
+      100% { transform: rotateY(360deg); }
+    }
+
+    .login-logo {
+      font-size: 80px;
+      margin-bottom: 16px;
+      animation: bounceMario 0.6s ease infinite;
+      position: relative;
+      z-index: 2;
+    }
+
+    @keyframes bounceMario {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-15px); }
+    }
+
+    .login-title {
+      font-family: 'Press Start 2P', cursive;
+      font-size: 20px;
+      color: var(--mario-yellow);
+      text-shadow: 3px 3px 0 var(--mario-brown), -1px -1px 0 var(--mario-brown);
+      margin-bottom: 8px;
+      text-align: center;
+      line-height: 1.5;
+      position: relative;
+      z-index: 2;
+    }
+
+    .login-subtitle {
+      color: var(--white);
+      margin-bottom: 40px;
+      font-size: 14px;
+      text-shadow: 2px 2px 0 rgba(0,0,0,0.3);
+      position: relative;
+      z-index: 2;
+    }
+
+    .login-form {
+      width: 100%;
+      max-width: 320px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .input-group {
+      margin-bottom: 20px;
+    }
+
+    .input-group label {
+      display: block;
+      font-size: 14px;
+      color: var(--white);
+      margin-bottom: 8px;
+      text-shadow: 2px 2px 0 rgba(0,0,0,0.3);
+      font-weight: 500;
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 16px;
+      border: 4px solid var(--mario-brown);
+      border-radius: 8px;
+      font-size: 16px;
+      background: var(--white);
+      box-shadow: 4px 4px 0 var(--mario-brown);
+      transition: all 0.2s;
+    }
+
+    .input-group input:focus {
+      outline: none;
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0 var(--mario-brown);
+    }
+
+    .btn {
+      width: 100%;
+      padding: 16px;
+      border: 4px solid var(--mario-brown);
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+      background: var(--mario-red);
+      color: var(--white);
+      text-shadow: 2px 2px 0 var(--mario-brown);
+      box-shadow: 4px 4px 0 var(--mario-brown);
+      font-family: 'Press Start 2P', cursive;
+      font-size: 12px;
+    }
+
+    .btn:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0 var(--mario-brown);
+    }
+
+    .btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 2px 2px 0 var(--mario-brown);
+    }
+
+    .btn-secondary {
+      background: var(--mario-yellow);
+      color: var(--mario-brown);
+    }
+
+    .btn-green {
+      background: var(--mario-green);
+    }
+
+    .btn-blue {
+      background: var(--mario-blue);
+    }
+
+    .btn-sm {
+      padding: 12px 16px;
+      font-size: 10px;
+      width: auto;
+    }
+
+    .login-hint {
+      text-align: center;
+      margin-top: 24px;
+      font-size: 12px;
+      color: var(--white);
+      text-shadow: 2px 2px 0 rgba(0,0,0,0.3);
+    }
+
+    /* 主页面 */
+    .main-page {
+      display: none;
+    }
+
+    .page-header {
+      padding: 20px 24px;
+      text-align: center;
+      background: var(--mario-red);
+      border-bottom: 6px solid var(--mario-brown);
+      position: relative;
+    }
+
+    .page-header::before {
+      content: '';
+      position: absolute;
+      bottom: -6px;
+      left: 0;
+      right: 0;
+      height: 6px;
+      background: repeating-linear-gradient(
+        90deg,
+        var(--mario-brown) 0px,
+        var(--mario-brown) 10px,
+        transparent 10px,
+        transparent 12px
+      );
+    }
+
+    .page-header h1 {
+      font-family: 'Press Start 2P', cursive;
+      font-size: 14px;
+      color: var(--white);
+      text-shadow: 2px 2px 0 var(--mario-brown);
+    }
+
+    .page-header p {
+      font-size: 14px;
+      color: var(--mario-yellow);
+      margin-top: 8px;
+      text-shadow: 1px 1px 0 var(--mario-brown);
+    }
+
+    /* 券列表 */
+    .coupon-list {
+      padding: 0 16px;
+    }
+
+    .coupon-list-title {
+      font-size: 14px;
+      color: var(--white);
+      margin-bottom: 12px;
+      padding-left: 8px;
+      text-shadow: 2px 2px 0 rgba(0,0,0,0.3);
+      font-weight: 700;
+    }
+
+    .coupon-card {
+      background: var(--white);
+      border: 4px solid var(--mario-brown);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: 6px 6px 0 rgba(0,0,0,0.3);
+      cursor: pointer;
+      transition: all 0.2s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* 问号方块装饰 */
+    .coupon-card::before {
+      content: '?';
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      width: 30px;
+      height: 30px;
+      background: var(--mario-yellow);
+      border: 3px solid var(--mario-brown);
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Press Start 2P', cursive;
+      font-size: 14px;
+      color: var(--mario-brown);
+      animation: pulse 1s ease infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+    }
+
+    .coupon-card:hover {
+      transform: translate(-3px, -3px);
+      box-shadow: 9px 9px 0 rgba(0,0,0,0.3);
+    }
+
+    .coupon-card.used {
+      opacity: 0.7;
+      filter: grayscale(50%);
+    }
+
+    .coupon-card.used::before {
+      content: 'X';
+      background: #999;
+      animation: none;
+    }
+
+    .coupon-card.expired::before {
+      content: '!';
+      background: var(--mario-orange);
+      animation: none;
+    }
+
+    .coupon-card-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .coupon-emoji {
+      font-size: 40px;
+      line-height: 1;
+      filter: drop-shadow(2px 2px 0 rgba(0,0,0,0.2));
+    }
+
+    .coupon-info {
+      flex: 1;
+    }
+
+    .coupon-name {
+      font-family: 'Press Start 2P', cursive;
+      font-size: 12px;
+      color: var(--mario-brown);
+      margin-bottom: 6px;
+      line-height: 1.4;
+    }
+
+    .coupon-from {
+      font-size: 12px;
+      color: var(--text-light);
+    }
+
+    .coupon-desc {
+      font-size: 14px;
+      color: var(--text-light);
+      line-height: 1.5;
+      margin-bottom: 12px;
+    }
+
+    .coupon-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 12px;
+      border-top: 3px dashed var(--brick-bg);
+    }
+
+    .coupon-expire {
+      font-size: 12px;
+      color: var(--text-light);
+    }
+
+    .coupon-expire span {
+      color: var(--mario-red);
+      font-weight: 700;
+    }
+
+    .coupon-status {
+      font-family: 'Press Start 2P', cursive;
+      font-size: 8px;
+      padding: 6px 10px;
+      border-radius: 4px;
+      font-weight: 700;
+      border: 2px solid var(--mario-brown);
+    }
+
+    .status-available {
+      background: var(--mario-green);
+      color: var(--white);
+    }
+
+    .status-sent {
+      background: var(--mario-blue);
+      color: var(--white);
+    }
+
+    .status-used {
+      background: #999;
+      color: var(--white);
+    }
+
+    .status-expired {
+      background: var(--mario-orange);
+      color: var(--white);
+    }
+
+    /* 空状态 */
+    .empty-state {
+      text-align: center;
+      padding: 60px 20px;
+    }
+
+    .empty-state-icon {
+      font-size: 80px;
+      margin-bottom: 16px;
+    }
+
+    .empty-state-text {
+      font-size: 16px;
+      color: var(--white);
+      text-shadow: 2px 2px 0 rgba(0,0,0,0.3);
+    }
+
+    /* 底部导航 */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      height: 80px;
+      background: var(--mario-brown);
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      border-top: 6px solid var(--mario-green);
+      z-index: 100;
+    }
+
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      padding: 8px 12px;
+      cursor: pointer;
+      transition: all 0.2s;
+      color: var(--white);
+    }
+
+    .nav-item.active {
+      color: var(--mario-yellow);
+      transform: translateY(-4px);
+    }
+
+    .nav-item-icon {
+      font-size: 28px;
+    }
+
+    .nav-item-text {
+      font-family: 'Press Start 2P', cursive;
+      font-size: 8px;
+    }
+
+    /* 发券页 */
+    .page {
+      display: none;
+    }
+
+    .page.active {
+      display: block;
+      animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .template-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      padding: 0 16px;
+      margin-bottom: 24px;
+    }
+
+    .template-card {
+      background: var(--white);
+      border: 4px solid var(--mario-brown);
+      border-radius: 12px;
+      padding: 16px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s;
+      box-shadow: 4px 4px 0 rgba(0,0,0,0.3);
+    }
+
+    .template-card:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0 rgba(0,0,0,0.3);
+    }
+
+    .template-card.selected {
+      background: var(--mario-yellow);
+      border-color: var(--mario-red);
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0 rgba(0,0,0,0.3);
+    }
+
+    .template-card-emoji {
+      font-size: 40px;
+      margin-bottom: 8px;
+      filter: drop-shadow(2px 2px 0 rgba(0,0,0,0.2));
+    }
+
+    .template-card-name {
+      font-family: 'Press Start 2P', cursive;
+      font-size: 10px;
+      color: var(--mario-brown);
+      line-height: 1.4;
+    }
+
+    /* 有效期选择器 */
+    .expire-selector {
+      padding: 0 16px;
+      margin-bottom: 24px;
+      background: var(--white);
+      border: 4px solid var(--mario-brown);
+      border-radius: 12px;
+      margin: 0 16px 24px;
+      box-shadow: 6px 6px 0 rgba(0,0,0,0.3);
+    }
+
+    .expire-selector-title {
+      font-family: 'Press Start 2P', cursive;
+      font-size: 12px;
+      color: var(--mario-brown);
+      margin-bottom: 12px;
+      text-align: center;
+      padding-top: 16px;
+    }
+
+    .expire-display {
+      text-align: center;
+      font-family: 'Press Start 2P', cursive;
+      font-size: 14px;
+      color: var(--mario-red);
+      margin-bottom: 16px;
+    }
+
+    .expire-slider {
+      width: 100%;
+      -webkit-appearance: none;
+      height: 20px;
+      border-radius: 10px;
+      background: linear-gradient(90deg, var(--mario-green) 0%, var(--mario-yellow) 50%, var(--mario-red) 100%);
+      outline: none;
+      border: 3px solid var(--mario-brown);
+      margin-bottom: 8px;
+    }
+
+    .expire-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--mario-yellow);
+      border: 4px solid var(--mario-brown);
+      cursor: pointer;
+      box-shadow: 2px 2px 0 rgba(0,0,0,0.3);
+    }
+
+    .expire-labels {
+      display: flex;
+      justify-content: space-between;
+      font-family: 'Press Start 2P', cursive;
+      font-size: 8px;
+      color: var(--text-light);
+      padding-bottom: 16px;
+    }
+
+    /* 券库管理 */
+    .coupon-library {
+      padding: 0 16px;
+    }
+
+    .library-section {
+      margin-bottom: 32px;
+    }
+
+    .library-section-title {
+      font-family: 'Press Start 2P', cursive;
+      font-size: 12px;
+      color: var(--white);
+      margin-bottom: 12px;
+      text-shadow: 2px 2px 0 rgba(0,0,0,0.3);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .custom-coupon-item {
+      background: var(--white);
+      border: 4px solid var(--mario-brown);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 12px;
+      box-shadow: 4px 4px 0 rgba(0,0,0,0.3);
+    }
+
+    .custom-coupon-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .custom-coupon-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .btn-icon {
+      padding: 8px 12px;
+      font-size: 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      border: 3px solid var(--mario-brown);
+      font-family: 'Press Start 2P', cursive;
+      font-size: 8px;
+      transition: all 0.2s;
+    }
+
+    .btn-edit {
+      background: var(--mario-blue);
+      color: var(--white);
+      box-shadow: 3px 3px 0 var(--mario-brown);
+    }
+
+    .btn-delete {
+      background: var(--mario-red);
+      color: var(--white);
+      box-shadow: 3px 3px 0 var(--mario-brown);
+    }
+
+    .btn-icon:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 4px 4px 0 var(--mario-brown);
+    }
+
+    /* 模态框 */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.7);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 200;
+      padding: 20px;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .modal {
+      background: var(--mario-sky);
+      border: 6px solid var(--mario-brown);
+      border-radius: 16px;
+      width: 100%;
+      max-width: 360px;
+      max-height: 80vh;
+      overflow-y: auto;
+      box-shadow: 8px 8px 0 rgba(0,0,0,0.4);
+      animation: modalIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes modalIn {
+      from {
+        opacity: 0;
+        transform: scale(0.8) translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    .modal-header {
+      padding: 16px 20px;
+      background: var(--mario-red);
+      border-bottom: 4px solid var(--mario-brown);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-title {
+      font-family: 'Press Start 2P', cursive;
+      font-size: 12px;
+      color: var(--white);
+      text-shadow: 2px 2px 0 var(--mario-brown);
+    }
+
+    .modal-close {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 3px solid var(--mario-brown);
+      background: var(--mario-yellow);
+      cursor: pointer;
+      font-family: 'Press Start 2P', cursive;
+      font-size: 14px;
+      color: var(--mario-brown);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+      box-shadow: 2px 2px 0 var(--mario-brown);
+    }
+
+    .modal-close:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 3px 3px 0 var(--mario-brown);
+    }
+
+    .modal-body {
+      padding: 20px;
+      background: var(--mario-sky);
+    }
+
+    .modal-footer {
+      padding: 16px 20px;
+      background: var(--white);
+      border-top: 4px solid var(--brick-bg);
+      display: flex;
+      gap: 12px;
+    }
+
+    .modal-footer .btn {
+      flex: 1;
+    }
+
+    /* 券详情 */
+    .coupon-detail {
+      text-align: center;
+    }
+
+    .coupon-detail-emoji {
+      font-size: 80px;
+      margin-bottom: 16px;
+      filter: drop-shadow(4px 4px 0 rgba(0,0,0,0.2));
+    }
+
+    .coupon-detail-name {
+      font-family: 'Press Start 2P', cursive;
+      font-size: 18px;
+      color: var(--mario-red);
+      text-shadow: 3px 3px 0 var(--mario-brown);
+      margin-bottom: 12px;
+      line-height: 1.4;
+    }
+
+    .coupon-detail-desc {
+      font-size: 16px;
+      color: var(--text);
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+
+    .coupon-detail-info {
+      background: var(--white);
+      border: 4px solid var(--mario-brown);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 20px;
+      box-shadow: 4px 4px 0 rgba(0,0,0,0.3);
+    }
+
+    .coupon-detail-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+      padding: 8px 0;
+      border-bottom: 2px dashed var(--brick-bg);
+    }
+
+    .coupon-detail-row:last-child {
+      border-bottom: none;
+    }
+
+    .coupon-detail-label {
+      color: var(--text-light);
+    }
+
+    .coupon-detail-value {
+      font-weight: 700;
+      color: var(--mario-brown);
+    }
+
+    /* 使用成功动画 */
+    .use-success {
+      text-align: center;
+      padding: 20px;
+    }
+
+    .use-success-icon {
+      font-size: 80px;
+      margin-bottom: 16px;
+      animation: spinCoin 0.5s ease;
+    }
+
+    @keyframes spinCoin {
+      0% { transform: scale(0) rotate(0deg); }
+      50% { transform: scale(1.3) rotate(180deg); }
+      100% { transform: scale(1) rotate(360deg); }
+    }
+
+    .use-success-text {
+      font-family: 'Press Start 2P', cursive;
+      font-size: 18px;
+      color: var(--mario-yellow);
+      text-shadow: 3px 3px 0 var(--mario-brown);
+      margin-bottom: 8px;
+    }
+
+    .use-success-sub {
+      color: var(--white);
+      text-shadow: 2px 2px 0 rgba(0,0,0,0.3);
+    }
+
+    /* 设置页 */
+    .settings-section {
+      padding: 0 16px;
+      margin-bottom: 24px;
+    }
+
+    .settings-title {
+      font-family: 'Press Start 2P', cursive;
+      font-size: 10px;
+      color: var(--white);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 12px;
+      padding-left: 8px;
+      text-shadow: 2px 2px 0 rgba(0,0,0,0.3);
+    }
+
+    .settings-card {
+      background: var(--white);
+      border: 4px solid var(--mario-brown);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 4px 4px 0 rgba(0,0,0,0.3);
+    }
+
+    .settings-item {
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .settings-item:not(:last-child) {
+      border-bottom: 3px dashed var(--brick-bg);
+    }
+
+    .settings-item:hover {
+      background: var(--mario-yellow);
+    }
+
+    .settings-item-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .settings-item-icon {
+      font-size: 24px;
+    }
+
+    .settings-item-text {
+      font-size: 15px;
+      font-weight: 500;
+    }
+
+    .settings-item-arrow {
+      color: var(--text-light);
+      font-size: 20px;
+    }
+
+    .user-info {
+      padding: 24px;
+      text-align: center;
+      background: var(--mario-blue);
+      border-bottom: 6px solid var(--mario-brown);
+    }
+
+    .user-avatar {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: var(--mario-yellow);
+      border: 4px solid var(--mario-brown);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 36px;
+      margin: 0 auto 12px;
+      box-shadow: 4px 4px 0 rgba(0,0,0,0.3);
+    }
+
+    .user-name {
+      font-family: 'Press Start 2P', cursive;
+      font-size: 14px;
+      color: var(--white);
+      text-shadow: 2px 2px 0 var(--mario-brown);
+    }
+
+    /* 创建自定义券 */
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 14px;
+      color: var(--mario-brown);
+      margin-bottom: 8px;
+      font-weight: 700;
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 14px;
+      border: 4px solid var(--mario-brown);
+      border-radius: 8px;
+      font-size: 16px;
+      background: var(--white);
+      box-shadow: 3px 3px 0 var(--mario-brown);
+      transition: all 0.2s;
+    }
+
+    .form-input:focus {
+      outline: none;
+      transform: translate(-1px, -1px);
+      box-shadow: 4px 4px 0 var(--mario-brown);
+    }
+
+    .emoji-picker {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 12px;
+      background: var(--white);
+      border: 4px solid var(--mario-brown);
+      border-radius: 8px;
+      box-shadow: 3px 3px 0 var(--mario-brown);
+    }
+
+    .emoji-option {
+      width: 44px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s;
+      border: 3px solid transparent;
+    }
+
+    .emoji-option:hover {
+      background: var(--mario-yellow);
+      transform: scale(1.1);
+    }
+
+    .emoji-option.selected {
+      border-color: var(--mario-red);
+      background: var(--mario-yellow);
+      transform: scale(1.1);
+    }
+
+    /* 导入导出 */
+    .sync-actions {
+      padding: 0 16px;
+      display: flex;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .sync-actions .btn {
+      flex: 1;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 100px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: var(--mario-brown);
+      color: var(--white);
+      padding: 14px 24px;
+      border-radius: 30px;
+      font-size: 12px;
+      font-family: 'Press Start 2P', cursive;
+      z-index: 300;
+      opacity: 0;
+      transition: all 0.3s;
+      border: 4px solid var(--mario-yellow);
+      box-shadow: 4px 4px 0 rgba(0,0,0,0.3);
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    /* 确认弹窗 */
+    .confirm-text {
+      text-align: center;
+      font-size: 16px;
+      color: var(--mario-brown);
+      margin-bottom: 8px;
+      font-weight: 700;
+    }
+
+    .confirm-sub {
+      text-align: center;
+      font-size: 14px;
+      color: var(--text-light);
+    }
+
+    /* 隐藏文件输入 */
+    .hidden-input {
+      display: none;
+    }
+
+    /* 星星装饰 */
+    .star {
+      position: fixed;
+      font-size: 24px;
+      color: var(--mario-yellow);
+      animation: twinkle 1s ease infinite;
+      pointer-events: none;
+      z-index: 50;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(0.8); }
+    }
+
+    /* 滚动条 */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--mario-sky);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--mario-brown);
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body>
+  <!-- 云朵装饰 -->
+  <div class="cloud cloud-1"></div>
+  <div class="cloud cloud-2"></div>
+  
+  <!-- 金币装饰 -->
+  <span class="coin-decoration coin-1">🪙</span>
+  <span class="coin-decoration coin-2">🪙</span>
+  <span class="coin-decoration coin-3">🪙</span>
+
+  <div class="app-container">
+    <!-- 登录页 -->
+    <div id="loginPage" class="login-page">
+      <div class="login-logo">🍄</div>
+      <h1 class="login-title">LOVE<br>COUPONS</h1>
+      <p class="login-subtitle">马里奥版 · 让爱充满惊喜</p>
+
+      <div class="login-form">
+        <div class="input-group">
+          <label>你的名字</label>
+          <input type="text" id="loginName" placeholder="输入你的名字" maxlength="20">
+        </div>
+        <div class="input-group">
+          <label>密码</label>
+          <input type="password" id="loginPwd" placeholder="设置密码">
+        </div>
+        <button class="btn" onclick="handleLogin()">开始冒险</button>
+        <p class="login-hint">首次输入即创建角色</p>
+      </div>
+    </div>
+
+    <!-- 主页面 -->
+    <div id="mainPage" class="main-page">
+      <!-- 首页 Tab -->
+      <div id="homePage" class="page active">
+        <div class="page-header">
+          <h1 id="homeTitle">收到的券</h1>
+          <p>每张券都是爱的小惊喜</p>
+        </div>
+
+        <div id="receivedCoupons" style="padding-top: 16px;">
+          <div class="coupon-list-title">💌 待使用</div>
+          <div id="availableList" class="coupon-list"></div>
+
+          <div class="coupon-list-title" style="margin-top: 24px;">✅ 已使用</div>
+          <div id="usedList" class="coupon-list"></div>
+        </div>
+
+        <div id="emptyCoupons" class="empty-state" style="display: none;">
+          <div class="empty-state-icon">🎁</div>
+          <p class="empty-state-text">还没有收到任何券哦~</p>
+          <p class="empty-state-text">快去收集吧！</p>
+        </div>
+      </div>
+
+      <!-- 发券 Tab -->
+      <div id="sendPage" class="page">
+        <div class="page-header">
+          <h1>发送券</h1>
+          <p>选择一张送给 TA</p>
+        </div>
+
+        <div style="padding-top: 16px;">
+          <div class="template-grid" id="templateGrid"></div>
+
+          <div class="expire-selector" id="expireSelector" style="display: none;">
+            <div class="expire-selector-title">设置有效期</div>
+            <div class="expire-display" id="expireDisplay">7 天后过期</div>
+            <input type="range" class="expire-slider" id="expireSlider" min="1" max="90" value="7">
+            <div class="expire-labels">
+              <span>1天</span>
+              <span>30天</span>
+              <span>60天</span>
+              <span>90天</span>
+            </div>
+          </div>
+
+          <div style="padding: 0 16px; margin-bottom: 24px;">
+            <button class="btn btn-green" id="sendBtn" onclick="showSendConfirm()" style="display: none;">发送给 TA</button>
+          </div>
+
+          <div style="padding: 0 16px;">
+            <button class="btn btn-secondary" onclick="switchTab('library')">📦 管理我的券</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 我的 Tab -->
+      <div id="myPage" class="page">
+        <div class="page-header">
+          <h1>我发出的券</h1>
+          <p>等待 TA 的使用</p>
+        </div>
+
+        <div style="padding-top: 16px;">
+          <div class="coupon-list-title">✈️ 发出中</div>
+          <div id="sentCoupons">
+            <div id="sentList" class="coupon-list"></div>
+          </div>
+
+          <div id="emptySent" class="empty-state" style="display: none;">
+            <div class="empty-state-icon">📝</div>
+            <p class="empty-state-text">还没有发出过券</p>
+            <p class="empty-state-text">快去发送吧！</p>
+          </div>
+
+          <div class="sync-actions" style="margin-top: 24px;">
+            <button class="btn btn-secondary" onclick="exportCoupons()">📤 导出</button>
+            <button class="btn btn-blue" onclick="document.getElementById('importInput').click()">📥 导入</button>
+          </div>
+          <input type="file" id="importInput" class="hidden-input" accept=".json" onchange="importCoupons(event)">
+        </div>
+      </div>
+
+      <!-- 设置 Tab -->
+      <div id="settingsPage" class="page">
+        <div class="page-header">
+          <h1>设置</h1>
+        </div>
+
+        <div class="user-info" id="userInfo">
+          <div class="user-avatar" id="userAvatar">🎮</div>
+          <div class="user-name" id="userName">玩家</div>
+        </div>
+
+        <div class="settings-section">
+          <div class="settings-title">账号</div>
+          <div class="settings-card">
+            <div class="settings-item" onclick="handleLogout()">
+              <div class="settings-item-left">
+                <span class="settings-item-icon">🚪</span>
+                <span class="settings-item-text">退出登录</span>
+              </div>
+              <span class="settings-item-arrow">›</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="settings-section">
+          <div class="settings-title">关于</div>
+          <div class="settings-card">
+            <div class="settings-item">
+              <div class="settings-item-left">
+                <span class="settings-item-icon">🍄</span>
+                <span class="settings-item-text">LoveCoupons</span>
+              </div>
+              <span class="settings-item-arrow" style="color: var(--mario-brown);">Mario v1.0</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 底部导航 -->
+      <nav class="bottom-nav">
+        <div class="nav-item active" onclick="switchTab('home')" data-tab="home">
+          <span class="nav-item-icon">🏠</span>
+          <span class="nav-item-text">首页</span>
+        </div>
+        <div class="nav-item" onclick="switchTab('send')" data-tab="send">
+          <span class="nav-item-icon">🎁</span>
+          <span class="nav-item-text">发券</span>
+        </div>
+        <div class="nav-item" onclick="switchTab('my')" data-tab="my">
+          <span class="nav-item-icon">📤</span>
+          <span class="nav-item-text">我的</span>
+        </div>
+        <div class="nav-item" onclick="switchTab('settings')" data-tab="settings">
+          <span class="nav-item-icon">⚙️</span>
+          <span class="nav-item-text">设置</span>
+        </div>
+      </nav>
+    </div>
+
+    <!-- 券详情模态框 -->
+    <div id="detailModal" class="modal-overlay">
+      <div class="modal">
+        <div class="modal-header">
+          <span class="modal-title" id="detailModalTitle">券详情</span>
+          <button class="modal-close" onclick="closeModal('detailModal')">X</button>
+        </div>
+        <div class="modal-body" id="detailModalBody"></div>
+      </div>
+    </div>
+
+    <!-- 确认发送模态框 -->
+    <div id="sendModal" class="modal-overlay">
+      <div class="modal">
+        <div class="modal-header">
+          <span class="modal-title">确认发送</span>
+          <button class="modal-close" onclick="closeModal('sendModal')">X</button>
+        </div>
+        <div class="modal-body">
+          <div class="confirm-text">确定发送这张券给 TA 吗？</div>
+          <div id="sendCouponPreview" style="text-align: center; margin: 16px 0;"></div>
+          <p class="confirm-sub">有效期从对方导入后开始</p>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" onclick="closeModal('sendModal')">取消</button>
+          <button class="btn btn-green" onclick="confirmSend()">确认</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 确认使用模态框 -->
+    <div id="useModal" class="modal-overlay">
+      <div class="modal">
+        <div class="modal-header">
+          <span class="modal-title">使用券</span>
+          <button class="modal-close" onclick="closeModal('useModal')">X</button>
+        </div>
+        <div class="modal-body">
+          <div class="confirm-text">确认使用这张券？</div>
+          <div id="useCouponPreview" style="text-align: center; margin: 16px 0;"></div>
+          <p class="confirm-sub">使用后不可撤销~</p>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" onclick="closeModal('useModal')">等等</button>
+          <button class="btn btn-green" onclick="confirmUse()">使用</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 使用成功模态框 -->
+    <div id="successModal" class="modal-overlay">
+      <div class="modal">
+        <div class="modal-body">
+          <div class="use-success">
+            <div class="use-success-icon">⭐</div>
+            <div class="use-success-text">获得成功！</div>
+            <p class="use-success-sub">快去享受这份惊喜吧~</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 创建自定义券模态框 -->
+    <div id="createModal" class="modal-overlay">
+      <div class="modal">
+        <div class="modal-header">
+          <span class="modal-title" id="createModalTitle">创建新券</span>
+          <button class="modal-close" onclick="closeModal('createModal')">X</button>
+        </div>
+        <div class="modal-body">
+          <div class="form-group">
+            <label class="form-label">选择图标</label>
+            <div class="emoji-picker" id="emojiPicker"></div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">券名称</label>
+            <input type="text" class="form-input" id="newCouponName" placeholder="输入券名称" maxlength="10">
+          </div>
+          <div class="form-group">
+            <label class="form-label">描述（选填）</label>
+            <textarea class="form-input" id="newCouponDesc" placeholder="简单描述这张券" maxlength="50" rows="2" style="resize: none;"></textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label">默认有效期</label>
+            <select class="form-input" id="newCouponDays">
+              <option value="7">7 天</option>
+              <option value="14">14 天</option>
+              <option value="30" selected>30 天</option>
+              <option value="60">60 天</option>
+              <option value="90">90 天</option>
+            </select>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" onclick="closeModal('createModal')">取消</button>
+          <button class="btn btn-green" onclick="saveCustomCoupon()">保存</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 删除确认模态框 -->
+    <div id="deleteModal" class="modal-overlay">
+      <div class="modal">
+        <div class="modal-header">
+          <span class="modal-title">删除券</span>
+          <button class="modal-close" onclick="closeModal('deleteModal')">X</button>
+        </div>
+        <div class="modal-body">
+          <div class="confirm-text">确定删除这张自定义券吗？</div>
+          <p class="confirm-sub">已发放的券不受影响</p>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" onclick="closeModal('deleteModal')">取消</button>
+          <button class="btn" style="background: var(--mario-red);" onclick="confirmDelete()">删除</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast" class="toast"></div>
+  </div>
+
+  <script>
+    // ==================== 数据定义 ====================
+    const PRESET_TEMPLATES = [
+      { id: 'no_anger', name: '不生气券', desc: '吵架时出示，立即停止冷战', emoji: '😤' },
+      { id: 'meili', name: '撒娇券', desc: '想撒娇时出示，对方必须配合', emoji: '😳' },
+      { id: 'hug', name: '公主抱券', desc: '出示后获得一次公主抱', emoji: '🤗' },
+      { id: 'massage', name: '按摩券', desc: '获得10分钟肩颈按摩', emoji: '💆' },
+      { id: 'dinner', name: '任点餐券', desc: '出示后对方请吃一顿饭', emoji: '🍽️' },
+      { id: 'no_fight', name: '免吵券', desc: '即将吵架时出示，今天不吵了', emoji: '✌️' },
+    ];
+
+    const EMOJIS = ['💕', '💖', '💗', '💓', '💞', '💘', '💝', '❤️', '🧡', '💛', '💚', '💙', '💜', '🍄', '⭐', '🌟', '✨', '💫', '🎀', '🎁', '🧸', '🎈', '🎉', '🎊', '🍀', '🌸', '🌺', '🌹', '💐', '🌷', '🥰', '😍', '😘', '😗', '😙', '🤗', '😊', '😄', '🥳', '😎', '🤩', '🪙', '🏆', '👑', '💎', '🔮', '🎯', '🎪', '🎭', '🎨', '🎭'];
+
+    const STORAGE_KEY = 'lovecoupons_mario_data';
+
+    // ==================== 状态管理 ====================
+    let currentUser = null;
+    let selectedTemplate = null;
+    let selectedEmoji = '🍄';
+    let editingCouponId = null;
+    let deletingCouponId = null;
+    let usingCouponId = null;
+
+    // ==================== 数据层 ====================
+    function getData() {
+      const data = localStorage.getItem(STORAGE_KEY);
+      return data ? JSON.parse(data) : { users: {}, coupons: {}, customTemplates: {} };
+    }
+
+    function saveData(data) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    }
+
+    function md5(str) {
+      let hash = 0;
+      for (let i = 0; i < str.length; i++) {
+        const char = str.charCodeAt(i);
+        hash = ((hash << 5) - hash) + char;
+        hash = hash & hash;
+      }
+      return hash.toString(16);
+    }
+
+    // ==================== 登录/登出 ====================
+    function handleLogin() {
+      const name = document.getElementById('loginName').value.trim();
+      const pwd = document.getElementById('loginPwd').value;
+
+      if (!name) {
+        showToast('请输入名字');
+        return;
+      }
+      if (!pwd) {
+        showToast('请输入密码');
+        return;
+      }
+
+      const data = getData();
+      const hashedPwd = md5(pwd);
+
+      if (data.users[name] && data.users[name].password !== hashedPwd) {
+        showToast('密码错误');
+        return;
+      }
+
+      data.users[name] = {
+        password: hashedPwd,
+        createdAt: data.users[name]?.createdAt || new Date().toISOString()
+      };
+      saveData(data);
+
+      currentUser = name;
+      sessionStorage.setItem('lovecoupons_mario_user', name);
+
+      showMainPage();
+    }
+
+    function handleLogout() {
+      if (!confirm('确定要退出登录吗？')) return;
+      currentUser = null;
+      sessionStorage.removeItem('lovecoupons_mario_user');
+      document.getElementById('mainPage').style.display = 'none';
+      document.getElementById('loginPage').style.display = 'flex';
+      document.getElementById('loginName').value = '';
+      document.getElementById('loginPwd').value = '';
+    }
+
+    // ==================== 页面切换 ====================
+    function showMainPage() {
+      document.getElementById('loginPage').style.display = 'none';
+      document.getElementById('mainPage').style.display = 'block';
+      document.getElementById('userName').textContent = currentUser;
+      document.getElementById('userAvatar').textContent = currentUser.charAt(0).toUpperCase();
+
+      document.getElementById('homeTitle').textContent = `${currentUser} 收到的券`;
+
+      renderAll();
+      renderTemplates();
+      renderSentCoupons();
+    }
+
+    function switchTab(tab) {
+      document.querySelectorAll('.nav-item').forEach(item => {
+        item.classList.toggle('active', item.dataset.tab === tab);
+      });
+
+      document.querySelectorAll('.page').forEach(page => {
+        page.classList.remove('active');
+      });
+
+      if (tab === 'home') {
+        document.getElementById('homePage').classList.add('active');
+        renderReceivedCoupons();
+      } else if (tab === 'send') {
+        document.getElementById('sendPage').classList.add('active');
+        resetSendForm();
+      } else if (tab === 'my') {
+        document.getElementById('myPage').classList.add('active');
+        renderSentCoupons();
+      } else if (tab === 'settings') {
+        document.getElementById('settingsPage').classList.add('active');
+      } else if (tab === 'library') {
+        document.getElementById('sendPage').classList.add('active');
+        showCouponLibrary();
+      }
+    }
+
+    function renderAll() {
+      renderReceivedCoupons();
+      renderTemplates();
+    }
+
+    // ==================== 券渲染 ====================
+    function renderReceivedCoupons() {
+      const data = getData();
+      const now = new Date();
+
+      let availableHTML = '';
+      let usedHTML = '';
+      let hasAny = false;
+
+      Object.values(data.coupons)
+        .filter(c => c.toUser === currentUser)
+        .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt))
+        .forEach(coupon => {
+          hasAny = true;
+          const card = renderCouponCard(coupon, true);
+          if (coupon.status === 'available') {
+            availableHTML += card;
+          } else {
+            usedHTML += card;
+          }
+        });
+
+      document.getElementById('availableList').innerHTML = availableHTML || '<div class="empty-state" style="padding: 20px;"><p style="color: var(--text-light); font-size: 12px; font-family: \'Press Start 2P\', cursive;">暂无待使用券</p></div>';
+      document.getElementById('usedList').innerHTML = usedHTML || '<div class="empty-state" style="padding: 20px;"><p style="color: var(--text-light); font-size: 12px; font-family: \'Press Start 2P\', cursive;">暂无已使用券</p></div>';
+      document.getElementById('emptyCoupons').style.display = hasAny ? 'none' : 'block';
+    }
+
+    function renderSentCoupons() {
+      const data = getData();
+
+      let sentHTML = '';
+      let hasSent = false;
+
+      Object.values(data.coupons)
+        .filter(c => c.fromUser === currentUser)
+        .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt))
+        .forEach(coupon => {
+          hasSent = true;
+          const card = renderCouponCard(coupon, false);
+          sentHTML += card;
+        });
+
+      document.getElementById('sentList').innerHTML = sentHTML || '<div class="empty-state" style="padding: 20px;"><p style="color: var(--text-light); font-size: 12px; font-family: \'Press Start 2P\', cursive;">暂无发出的券</p></div>';
+      document.getElementById('emptySent').style.display = hasSent ? 'none' : 'block';
+    }
+
+    function renderCouponCard(coupon, isReceived) {
+      const expiresAt = new Date(coupon.expiresAt);
+      const now = new Date();
+      const daysLeft = Math.ceil((expiresAt - now) / (1000 * 60 * 60 * 24));
+
+      let statusClass = 'status-available';
+      let statusText = `${daysLeft > 0 ? daysLeft + '天后' : '今日'}过期`;
+      let cardClass = '';
+
+      if (coupon.status === 'used') {
+        statusClass = 'status-used';
+        statusText = '已用';
+        cardClass = 'used';
+      } else if (coupon.status === 'expired' || daysLeft <= 0) {
+        statusClass = 'status-expired';
+        statusText = '过期';
+        cardClass = 'expired';
+      } else if (!isReceived) {
+        statusClass = 'status-sent';
+        statusText = '等待';
+      }
+
+      return `
+        <div class="coupon-card ${cardClass}" onclick="${isReceived ? 'showCouponDetail' : ''}('${coupon.id}')">
+          <div class="coupon-card-header">
+            <span class="coupon-emoji">${coupon.emoji}</span>
+            <div class="coupon-info">
+              <div class="coupon-name">${coupon.name}</div>
+              <div class="coupon-from">来自 ${coupon.fromUser}</div>
+            </div>
+          </div>
+          <div class="coupon-desc">${coupon.description}</div>
+          <div class="coupon-footer">
+            <div class="coupon-expire">有效期至 <span>${formatDate(expiresAt)}</span></div>
+            <span class="coupon-status ${statusClass}">${statusText}</span>
+          </div>
+        </div>
+      `;
+    }
+
+    // ==================== 发券 ====================
+    function renderTemplates() {
+      const data = getData();
+      const customTemplates = data.customTemplates[currentUser] || [];
+
+      let html = '';
+
+      PRESET_TEMPLATES.forEach(t => {
+        html += `
+          <div class="template-card" onclick="selectTemplate('${t.id}')">
+            <div class="template-card-emoji">${t.emoji}</div>
+            <div class="template-card-name">${t.name}</div>
+          </div>
+        `;
+      });
+
+      customTemplates.forEach(t => {
+        html += `
+          <div class="template-card" onclick="selectTemplate('custom_${t.id}')">
+            <div class="template-card-emoji">${t.emoji}</div>
+            <div class="template-card-name">${t.name}</div>
+          </div>
+        `;
+      });
+
+      document.getElementById('templateGrid').innerHTML = html;
+    }
+
+    function selectTemplate(templateId) {
+      const data = getData();
+
+      let template = PRESET_TEMPLATES.find(t => t.id === templateId);
+      if (!template) {
+        const customTemplates = data.customTemplates[currentUser] || [];
+        template = customTemplates.find(t => 'custom_' + t.id === templateId);
+      }
+
+      if (!template) return;
+
+      selectedTemplate = { ...template, templateId };
+
+      document.querySelectorAll('.template-card').forEach(card => {
+        card.classList.remove('selected');
+      });
+      event.currentTarget.classList.add('selected');
+
+      document.getElementById('expireSelector').style.display = 'block';
+      document.getElementById('expireSlider').value = 7;
+      document.getElementById('sendBtn').style.display = 'block';
+
+      updateExpireDisplay();
+    }
+
+    function updateExpireDisplay() {
+      const days = parseInt(document.getElementById('expireSlider').value);
+      const expiresAt = new Date();
+      expiresAt.setDate(expiresAt.getDate() + days);
+      document.getElementById('expireDisplay').textContent = `${days} 天后过期 (${formatDate(expiresAt)})`;
+    }
+
+    document.getElementById('expireSlider').addEventListener('input', updateExpireDisplay);
+
+    function resetSendForm() {
+      selectedTemplate = null;
+      document.querySelectorAll('.template-card').forEach(card => card.classList.remove('selected'));
+      document.getElementById('expireSelector').style.display = 'none';
+      document.getElementById('sendBtn').style.display = 'none';
+      
+      // 显示模板，隐藏库
+      document.querySelector('.template-grid').style.display = 'grid';
+      const library = document.querySelector('.coupon-library');
+      if (library) library.style.display = 'none';
+    }
+
+    function showSendConfirm() {
+      if (!selectedTemplate) return;
+
+      const days = parseInt(document.getElementById('expireSlider').value);
+      const expiresAt = new Date();
+      expiresAt.setDate(expiresAt.getDate() + days);
+
+      document.getElementById('sendCouponPreview').innerHTML = `
+        <div style="font-size: 56px; margin-bottom: 8px;">${selectedTemplate.emoji}</div>
+        <div style="font-family: 'Press Start 2P', cursive; font-size: 14px; color: var(--mario-brown);">${selectedTemplate.name}</div>
+        <div style="font-size: 12px; color: var(--text-light); margin-top: 8px;">有效期 ${days} 天</div>
+      `;
+
+      openModal('sendModal');
+    }
+
+    function confirmSend() {
+      if (!selectedTemplate) return;
+
+      const data = getData();
+      const days = parseInt(document.getElementById('expireSlider').value);
+      const expiresAt = new Date();
+      expiresAt.setDate(expiresAt.getDate() + days);
+
+      const couponId = 'coupon_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+
+      data.coupons[couponId] = {
+        id: couponId,
+        templateId: selectedTemplate.templateId,
+        name: selectedTemplate.name,
+        description: selectedTemplate.description || selectedTemplate.desc,
+        emoji: selectedTemplate.emoji,
+        fromUser: currentUser,
+        toUser: null,
+        status: 'available',
+        createdAt: new Date().toISOString(),
+        expiresAt: expiresAt.toISOString(),
+        usedAt: null
+      };
+
+      saveData(data);
+      closeModal('sendModal');
+      showToast('券已创建！去"我的"页导出给 TA');
+      resetSendForm();
+    }
+
+    // ==================== 券详情与使用 ====================
+    function showCouponDetail(couponId) {
+      const data = getData();
+      const coupon = data.coupons[couponId];
+
+      if (!coupon) return;
+
+      if (coupon.status === 'used') {
+        showToast('这张券已经使用过啦~');
+        return;
+      }
+
+      if (coupon.status === 'expired') {
+        showToast('这张券已过期');
+        return;
+      }
+
+      usingCouponId = couponId;
+
+      document.getElementById('detailModalTitle').textContent = '券详情';
+      document.getElementById('detailModalBody').innerHTML = `
+        <div class="coupon-detail">
+          <div class="coupon-detail-emoji">${coupon.emoji}</div>
+          <div class="coupon-detail-name">${coupon.name}</div>
+          <div class="coupon-detail-desc">${coupon.description}</div>
+          <div class="coupon-detail-info">
+            <div class="coupon-detail-row">
+              <span class="coupon-detail-label">发放者</span>
+              <span class="coupon-detail-value">${coupon.fromUser}</span>
+            </div>
+            <div class="coupon-detail-row">
+              <span class="coupon-detail-label">有效期至</span>
+              <span class="coupon-detail-value">${formatDate(new Date(coupon.expiresAt))}</span>
+            </div>
+          </div>
+          <button class="btn btn-green" onclick="showUseConfirm()">使用这张券</button>
+        </div>
+      `;
+
+      openModal('detailModal');
+    }
+
+    function showUseConfirm() {
+      const data = getData();
+      const coupon = data.coupons[usingCouponId];
+
+      closeModal('detailModal');
+
+      document.getElementById('useCouponPreview').innerHTML = `
+        <div style="font-size: 56px; margin-bottom: 8px;">${coupon.emoji}</div>
+        <div style="font-family: 'Press Start 2P', cursive; font-size: 14px; color: var(--mario-brown);">${coupon.name}</div>
+      `;
+
+      openModal('useModal');
+    }
+
+    function confirmUse() {
+      const data = getData();
+      const coupon = data.coupons[usingCouponId];
+
+      if (!coupon) return;
+
+      coupon.status = 'used';
+      coupon.usedAt = new Date().toISOString();
+
+      saveData(data);
+      closeModal('useModal');
+
+      setTimeout(() => {
+        openModal('successModal');
+        setTimeout(() => closeModal('successModal'), 1500);
+      }, 200);
+
+      renderReceivedCoupons();
+      renderSentCoupons();
+      usingCouponId = null;
+    }
+
+    // ==================== 导入导出 ====================
+    function exportCoupons() {
+      const data = getData();
+
+      const myCoupons = Object.values(data.coupons).filter(c => c.fromUser === currentUser);
+
+      if (myCoupons.length === 0) {
+        showToast('你还没有发出过券');
+        return;
+      }
+
+      const exportData = {
+        version: 1,
+        from: currentUser,
+        exportedAt: new Date().toISOString(),
+        coupons: myCoupons
+      };
+
+      const blob = new Blob([JSON.stringify(exportData, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `MarioCoupons_${currentUser}_${formatDateForFile(new Date())}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+
+      showToast(`已导出 ${myCoupons.length} 张券`);
+    }
+
+    function importCoupons(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const importData = JSON.parse(e.target.result);
+
+          if (!importData.coupons || !Array.isArray(importData.coupons)) {
+            showToast('文件格式错误');
+            return;
+          }
+
+          const data = getData();
+          let added = 0;
+          let skipped = 0;
+
+          importData.coupons.forEach(coupon => {
+            const exists = Object.values(data.coupons).some(
+              c => c.id === coupon.id || (c.templateId === coupon.templateId && c.fromUser === coupon.fromUser && c.toUser === null)
+            );
+
+            if (exists) {
+              skipped++;
+            } else {
+              coupon.toUser = currentUser;
+              coupon.status = 'available';
+              data.coupons[coupon.id] = coupon;
+              added++;
+            }
+          });
+
+          saveData(data);
+
+          if (added > 0) {
+            showToast(`成功获得 ${added} 张券${skipped > 0 ? `，跳过 ${skipped} 张` : ''}`);
+            renderReceivedCoupons();
+          } else {
+            showToast('所有券都已存在');
+          }
+        } catch (err) {
+          showToast('文件读取失败');
+        }
+      };
+      reader.readAsText(file);
+
+      event.target.value = '';
+    }
+
+    // ==================== 自定义券管理 ====================
+    function showCouponLibrary() {
+      const data = getData();
+      const customTemplates = data.customTemplates[currentUser] || [];
+
+      let html = '<div style="padding: 0 16px;"><button class="btn btn-green" onclick="showCreateModal()" style="margin-bottom: 20px;">➕ 创建新券</button></div>';
+
+      html += '<div class="library-section"><div class="library-section-title">📋 预设券</div>';
+
+      PRESET_TEMPLATES.forEach(t => {
+        html += `
+          <div class="custom-coupon-item">
+            <div class="custom-coupon-header">
+              <span style="font-size: 36px;">${t.emoji}</span>
+              <div>
+                <div style="font-family: 'Press Start 2P', cursive; font-size: 10px; color: var(--mario-brown);">${t.name}</div>
+                <div style="font-size: 12px; color: var(--text-light);">${t.desc}</div>
+              </div>
+            </div>
+          </div>
+        `;
+      });
+
+      html += '</div>';
+
+      if (customTemplates.length > 0) {
+        html += '<div class="library-section"><div class="library-section-title">✨ 我的自定义券</div>';
+
+        customTemplates.forEach(t => {
+          html += `
+            <div class="custom-coupon-item">
+              <div class="custom-coupon-header">
+                <span style="font-size: 36px;">${t.emoji}</span>
+                <div>
+                  <div style="font-family: 'Press Start 2P', cursive; font-size: 10px; color: var(--mario-brown);">${t.name}</div>
+                  <div style="font-size: 12px; color: var(--text-light);">${t.description || '无描述'}</div>
+                </div>
+              </div>
+              <div class="custom-coupon-actions">
+                <button class="btn-icon btn-edit" onclick="showEditModal('${t.id}')">编辑</button>
+                <button class="btn-icon btn-delete" onclick="showDeleteConfirm('${t.id}')">删除</button>
+              </div>
+            </div>
+          `;
+        });
+
+        html += '</div>';
+      }
+
+      const sendPage = document.getElementById('sendPage');
+      const existingLibrary = sendPage.querySelector('.coupon-library');
+      if (existingLibrary) {
+        existingLibrary.innerHTML = html;
+      } else {
+        const libraryDiv = document.createElement('div');
+        libraryDiv.className = 'coupon-library';
+        libraryDiv.innerHTML = html;
+        sendPage.appendChild(libraryDiv);
+      }
+
+      document.querySelector('.template-grid').style.display = 'none';
+      document.getElementById('expireSelector').style.display = 'none';
+      document.getElementById('sendBtn').style.display = 'none';
+      document.querySelector('.coupon-library').style.display = 'block';
+    }
+
+    function showCreateModal() {
+      editingCouponId = null;
+      selectedEmoji = '🍄';
+
+      document.getElementById('createModalTitle').textContent = '创建新券';
+      document.getElementById('newCouponName').value = '';
+      document.getElementById('newCouponDesc').value = '';
+      document.getElementById('newCouponDays').value = '30';
+
+      renderEmojiPicker();
+      openModal('createModal');
+    }
+
+    function showEditModal(couponId) {
+      const data = getData();
+      const customTemplates = data.customTemplates[currentUser] || [];
+      const coupon = customTemplates.find(t => t.id === couponId);
+
+      if (!coupon) return;
+
+      editingCouponId = couponId;
+      selectedEmoji = coupon.emoji;
+
+      document.getElementById('createModalTitle').textContent = '编辑券';
+      document.getElementById('newCouponName').value = coupon.name;
+      document.getElementById('newCouponDesc').value = coupon.description || '';
+      document.getElementById('newCouponDays').value = coupon.defaultDays || 30;
+
+      renderEmojiPicker();
+      openModal('createModal');
+    }
+
+    function renderEmojiPicker() {
+      let html = '';
+      EMOJIS.forEach(emoji => {
+        html += `<div class="emoji-option ${emoji === selectedEmoji ? 'selected' : ''}" onclick="selectEmoji('${emoji}')">${emoji}</div>`;
+      });
+      document.getElementById('emojiPicker').innerHTML = html;
+    }
+
+    function selectEmoji(emoji) {
+      selectedEmoji = emoji;
+      document.querySelectorAll('.emoji-option').forEach(opt => {
+        opt.classList.toggle('selected', opt.textContent === emoji);
+      });
+    }
+
+    function saveCustomCoupon() {
+      const name = document.getElementById('newCouponName').value.trim();
+      const desc = document.getElementById('newCouponDesc').value.trim();
+      const days = parseInt(document.getElementById('newCouponDays').value);
+
+      if (!name) {
+        showToast('请输入券名称');
+        return;
+      }
+
+      const data = getData();
+      if (!data.customTemplates[currentUser]) {
+        data.customTemplates[currentUser] = [];
+      }
+
+      if (editingCouponId) {
+        const idx = data.customTemplates[currentUser].findIndex(t => t.id === editingCouponId);
+        if (idx !== -1) {
+          data.customTemplates[currentUser][idx] = {
+            ...data.customTemplates[currentUser][idx],
+            name,
+            description: desc,
+            emoji: selectedEmoji,
+            defaultDays: days
+          };
+        }
+        showToast('券已更新');
+      } else {
+        const newCoupon = {
+          id: 'custom_' + Date.now(),
+          name,
+          description: desc,
+          emoji: selectedEmoji,
+          defaultDays: days
+        };
+        data.customTemplates[currentUser].push(newCoupon);
+        showToast('新券创建成功');
+      }
+
+      saveData(data);
+      closeModal('createModal');
+      showCouponLibrary();
+      renderTemplates();
+    }
+
+    function showDeleteConfirm(couponId) {
+      deletingCouponId = couponId;
+      openModal('deleteModal');
+    }
+
+    function confirmDelete() {
+      const data = getData();
+      const customTemplates = data.customTemplates[currentUser] || [];
+
+      const idx = customTemplates.findIndex(t => t.id === deletingCouponId);
+      if (idx !== -1) {
+        customTemplates.splice(idx, 1);
+        data.customTemplates[currentUser] = customTemplates;
+        saveData(data);
+        showToast('已删除');
+        showCouponLibrary();
+        renderTemplates();
+      }
+
+      closeModal('deleteModal');
+      deletingCouponId = null;
+    }
+
+    // ==================== 工具函数 ====================
+    function openModal(modalId) {
+      document.getElementById(modalId).classList.add('active');
+    }
+
+    function closeModal(modalId) {
+      document.getElementById(modalId).classList.remove('active');
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2500);
+    }
+
+    function formatDate(date) {
+      const y = date.getFullYear();
+      const m = String(date.getMonth() + 1).padStart(2, '0');
+      const d = String(date.getDate()).padStart(2, '0');
+      return `${y}/${m}/${d}`;
+    }
+
+    function formatDateForFile(date) {
+      const y = date.getFullYear();
+      const m = String(date.getMonth() + 1).padStart(2, '0');
+      const d = String(date.getDate()).padStart(2, '0');
+      return `${y}${m}${d}`;
+    }
+
+    // ==================== 初始化 ====================
+    function init() {
+      const savedUser = sessionStorage.getItem('lovecoupons_mario_user');
+      if (savedUser) {
+        currentUser = savedUser;
+        showMainPage();
+      }
+
+      checkExpiredCoupons();
+      setInterval(checkExpiredCoupons, 60000);
+    }
+
+    function checkExpiredCoupons() {
+      const data = getData();
+      const now = new Date();
+      let changed = false;
+
+      Object.values(data.coupons).forEach(coupon => {
+        if (coupon.status === 'available' && new Date(coupon.expiresAt) < now) {
+          coupon.status = 'expired';
+          changed = true;
+        }
+      });
+
+      if (changed) {
+        saveData(data);
+        if (currentUser) {
+          renderReceivedCoupons();
+          renderSentCoupons();
+        }
+      }
+    }
+
+    init();
+  </script>
+</body>
+</html>
